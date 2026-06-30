@@ -1,0 +1,415 @@
+/* Design System for Angel & Fraud Fashion House */
+
+:root {
+  --font-serif: 'Cinzel', serif;
+  --font-sans: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  
+  --transition-smooth: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-fast: all 0.25s ease;
+  
+  /* Shared / Global Liquid Glass variables */
+  --liquid-chrome-gradient: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #e2e8f0 25%,
+    #94a3b8 45%,
+    #cbd5e1 55%,
+    #475569 70%,
+    #f8fafc 100%
+  );
+  
+  --liquid-chrome-gradient-dark: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #94a3b8 20%,
+    #334155 40%,
+    #1e293b 50%,
+    #0f172a 75%,
+    #64748b 100%
+  );
+}
+
+/* --- THEME: ANGEL (Light, Ethereal, Pure) --- */
+.theme-angel {
+  --bg-primary: #f9f8f6;
+  --bg-secondary: #f0ede9;
+  --bg-tertiary: #e7e3dd;
+  --text-primary: #111112;
+  --text-secondary: #56565f;
+  --text-tertiary: #8f8f9e;
+  --border-color: rgba(0, 0, 0, 0.08);
+  --accent-color: #c5bba8;
+  --accent-glow: rgba(197, 187, 168, 0.35);
+  
+  /* Liquid Glass values */
+  --glass-bg: rgba(255, 255, 255, 0.35);
+  --glass-bg-hover: rgba(255, 255, 255, 0.55);
+  --glass-border: rgba(255, 255, 255, 0.5);
+  --glass-border-hover: rgba(255, 255, 255, 0.85);
+  --glass-shadow: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.6),
+    0 10px 30px -10px rgba(187, 180, 165, 0.3),
+    0 1px 1px rgba(0, 0, 0, 0.03);
+  --glass-shadow-hover: 
+    inset 0 1px 3px rgba(255, 255, 255, 0.8),
+    0 20px 40px -10px rgba(187, 180, 165, 0.45),
+    0 1px 3px rgba(0, 0, 0, 0.05);
+
+  --blob-color-1: rgba(235, 230, 222, 0.8);
+  --blob-color-2: rgba(218, 210, 198, 0.7);
+  --blob-color-3: rgba(245, 243, 240, 0.9);
+}
+
+/* --- THEME: FRAUD (Dark, Deceptive, Textured) --- */
+.theme-fraud {
+  --bg-primary: #070708;
+  --bg-secondary: #0f0f12;
+  --bg-tertiary: #17171c;
+  --text-primary: #f1f1f5;
+  --text-secondary: #a1a1b0;
+  --text-tertiary: #676775;
+  --border-color: rgba(255, 255, 255, 0.06);
+  --accent-color: #d11a2a; /* Crimson warning highlight */
+  --accent-glow: rgba(209, 26, 42, 0.2);
+
+  /* Liquid Glass values */
+  --glass-bg: rgba(15, 15, 18, 0.45);
+  --glass-bg-hover: rgba(20, 20, 25, 0.65);
+  --glass-border: rgba(255, 255, 255, 0.07);
+  --glass-border-hover: rgba(255, 255, 255, 0.15);
+  --glass-shadow: 
+    inset 0 1px 1px rgba(255, 255, 255, 0.05),
+    0 15px 35px -15px rgba(0, 0, 0, 0.8),
+    0 1px 2px rgba(0, 0, 0, 0.5);
+  --glass-shadow-hover: 
+    inset 0 1px 2px rgba(255, 255, 255, 0.15),
+    0 25px 45px -10px rgba(0, 0, 0, 0.9),
+    0 1px 3px rgba(0, 0, 0, 0.6);
+
+  --blob-color-1: rgba(30, 20, 20, 0.6);
+  --blob-color-2: rgba(15, 25, 30, 0.55);
+  --blob-color-3: rgba(10, 10, 12, 0.8);
+}
+
+/* --- BASE STYLES --- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  cursor: none; /* Hide standard cursor for custom cursor */
+}
+
+@media (max-width: 1024px) {
+  * {
+    cursor: auto; /* Restore cursor on tablets/phones */
+  }
+}
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  min-height: 100vh;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.8s cubic-bezier(0.16, 1, 0.3, 1), color 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+#root {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  position: relative;
+  z-index: 1;
+}
+
+/* --- TYPOGRAPHY --- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+p {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  letter-spacing: 0.01em;
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* --- LIQUID CHROME METALLIC TEXT --- */
+.chrome-text {
+  background: var(--liquid-chrome-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.15));
+  font-weight: 900;
+  transition: var(--transition-smooth);
+}
+
+.theme-fraud .chrome-text {
+  background: var(--liquid-chrome-gradient-dark);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* --- LIQUID GLASS & GLASSMORPHISM CLASSES --- */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(25px) saturate(120%);
+  -webkit-backdrop-filter: blur(25px) saturate(120%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 12px;
+  transition: var(--transition-smooth);
+}
+
+.glass-panel:hover {
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+/* Glass card design with satin gloss reflex overlay */
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--glass-bg);
+  backdrop-filter: blur(20px) saturate(130%);
+  -webkit-backdrop-filter: blur(20px) saturate(130%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 16px;
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+}
+
+/* The liquid gloss sheen line */
+.glass-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(
+    30deg,
+    transparent 45%,
+    rgba(255, 255, 255, 0.1) 48%,
+    rgba(255, 255, 255, 0.25) 50%,
+    rgba(255, 255, 255, 0.1) 52%,
+    transparent 55%
+  );
+  transform: rotate(0deg);
+  transition: transform 0.8s ease-out;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.glass-card:hover::before {
+  transform: translate(25%, 25%) rotate(15deg);
+}
+
+.glass-card:hover {
+  transform: translateY(-8px);
+  background: var(--glass-bg-hover);
+  border-color: var(--glass-border-hover);
+  box-shadow: var(--glass-shadow-hover);
+}
+
+/* --- CUSTOM LIQUID CURSOR TRAIL (DESKTOP) --- */
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 10px;
+  height: 10px;
+  background-color: var(--text-primary);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9999;
+  transform: translate(-50%, -50%);
+  transition: width 0.3s ease, height 0.3s ease, background-color 0.5s ease;
+}
+
+.custom-cursor-follower {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--text-primary);
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(2px) contrast(110%);
+  -webkit-backdrop-filter: blur(2px) contrast(110%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 9998;
+  transform: translate(-50%, -50%);
+  transition: transform 0.1s cubic-bezier(0.175, 0.885, 0.32, 1.275), 
+              width 0.3s ease, 
+              height 0.3s ease, 
+              border-color 0.5s ease,
+              background 0.5s ease;
+}
+
+/* Hover active state for cursor */
+body.link-hovered .custom-cursor {
+  width: 25px;
+  height: 25px;
+  background-color: transparent;
+  border: 1px solid var(--accent-color);
+}
+
+body.link-hovered .custom-cursor-follower {
+  width: 60px;
+  height: 60px;
+  border-color: var(--accent-color);
+  background: var(--accent-glow);
+}
+
+/* --- FLOATING BLOB ANIMATIONS (LIQUID BACKGROUND) --- */
+@keyframes float-slow-1 {
+  0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+  33% { transform: translate(50px, -70px) scale(1.15) rotate(120deg); }
+  66% { transform: translate(-30px, 40px) scale(0.9) rotate(240deg); }
+  100% { transform: translate(0px, 0px) scale(1) rotate(360deg); }
+}
+
+@keyframes float-slow-2 {
+  0% { transform: translate(0px, 0px) scale(1) rotate(0deg); }
+  33% { transform: translate(-60px, 50px) scale(0.9) rotate(-120deg); }
+  66% { transform: translate(40px, -50px) scale(1.1) rotate(-240deg); }
+  100% { transform: translate(0px, 0px) scale(1) rotate(-360deg); }
+}
+
+@keyframes float-slow-3 {
+  0% { transform: translate(0px, 0px) scale(1); }
+  50% { transform: translate(30px, 30px) scale(1.2); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.liquid-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  -webkit-filter: blur(60px);
+  mix-blend-mode: normal;
+  opacity: 0.7;
+  pointer-events: none;
+  z-index: 0;
+  transition: background-color 1s ease;
+}
+
+.blob-1 {
+  width: 600px;
+  height: 600px;
+  background-color: var(--blob-color-1);
+  top: -10%;
+  left: -10%;
+  animation: float-slow-1 25s infinite ease-in-out;
+}
+
+.blob-2 {
+  width: 500px;
+  height: 500px;
+  background-color: var(--blob-color-2);
+  bottom: 10%;
+  right: -5%;
+  animation: float-slow-2 20s infinite ease-in-out;
+}
+
+.blob-3 {
+  width: 400px;
+  height: 400px;
+  background-color: var(--blob-color-3);
+  top: 40%;
+  left: 30%;
+  animation: float-slow-3 15s infinite ease-in-out;
+}
+
+/* --- SCROLLBAR DESIGN --- */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+  border: 2px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* --- UTILITY CLASSES --- */
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+@media (max-width: 768px) {
+  .container {
+    padding: 0 20px;
+  }
+}
+
+.flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.text-center {
+  text-align: center;
+}
+
+.mb-4 { margin-bottom: 1rem; }
+.mb-8 { margin-bottom: 2rem; }
+.mb-12 { margin-bottom: 3rem; }
+.mb-16 { margin-bottom: 4rem; }
+
+.mt-8 { margin-top: 2rem; }
+.mt-16 { margin-top: 4rem; }
+
+/* Page fade transition */
+.page-transition {
+  animation: pageFadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Global logo image dark-mode inversion */
+.theme-fraud .logo-img {
+  filter: invert(1);
+}
